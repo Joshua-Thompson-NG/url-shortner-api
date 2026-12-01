@@ -12,6 +12,15 @@ def generate_code(length: int = 6) -> str:
     return "".join(secrets.choice(chars) for _ in range(length))
 
 def create_short_url(session: SessionDep, original_url: HttpUrl):
+    url = str(original_url)
+    
+    existing_url = (
+        session.query(ShortUrl)
+        .filter(ShortUrl.original_url == url)
+        .first()
+    )
+    if existing_url:
+        return existing_url
     code = generate_code()
     url_db = ShortUrl(short_code=code, original_url=str(original_url))
     session.add(url_db)
