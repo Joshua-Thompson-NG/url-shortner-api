@@ -15,36 +15,44 @@ A lightweight, fast URL shortener built with **FastAPI**. This API converts long
 ## Tech Stack
 
 * **Framework:** FastAPI
-* **Server:** Uvicorn
+* **ASGI server:** Uvicorn (used by FastAPI)
+* **Package and project manager:** uv
 * **Validation:** Pydantic
-* **Database:** *SQLite*
+* **Database:** SQLite
 
 ---
 
 ## Installation & Setup
 
-### 1. Clone the repository
-```bash
-git clone https://github.com
-cd url-shortener-fastapi
-```
+### 1. Install uv
 
-### 2. Create a virtual environment
+See the [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/) for your operating system.
+
+### 2. Clone the repository
+
 ```bash
-python -m venv venv
-source venv/bin/activate  # On Windows use: venv\Scripts\activate
+git clone https://github.com/Joshua-Thompson-NG/url-shortner-api.git
+cd url-shortner-api
 ```
 
 ### 3. Install dependencies
+
 ```bash
-pip install fastapi uvicorn pydantic
+uv sync
 ```
-*pip install .*
+
+To install the development dependencies as well:
+
+```bash
+uv sync --group dev
+```
 
 ### 4. Run the development server
+
 ```bash
-uvicorn main:app --reload
+uv run fastapi dev
 ```
+
 The API will be available at `http://127.0.0.1:8000`.
 
 ---
