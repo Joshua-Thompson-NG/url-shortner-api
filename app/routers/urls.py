@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import RedirectResponse
 
 from app.dependencies import SessionDep
@@ -28,6 +28,16 @@ def redirect_to_original(session: SessionDep, code: str):
     if not url_db:
         raise HTTPException(status_code=404, detail="Short URL not found")
     return RedirectResponse(url=url_db.original_url)
+
+@router.delete("/{code}", status_code=204)
+def delete_url(session: SessionDep, code: str) -> Response:
+    url_db = session.query(ShortUrl).filter(ShortUrl.short_code == code).first()
+    if not url_db:
+        raise HTTPException(status_code=404, detail="Short URL not found")
+
+    session.delete(url_db)
+    session.commit()
+    return Response(status_code=204)
 
 @router.get("/{code}/stats", response_model=URLStats)
 def get_url_stats(session: SessionDep, code: str):
