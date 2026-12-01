@@ -121,22 +121,3 @@ Once the server is running, you can test the endpoints directly in your browser 
 * **ReDoc:** `http://127.0.0`
 
 ---
-
-## Example Usage (`cURL`)
-
-**Create a short URL:**
-```bash
-curl -X POST "http://127.0.0" \
-     -H "Content-Type: application/json" \
-     -d '{"url": "https://tiangolo.com"}'
-```
-
-**Test the redirect:**
-```bash
-curl -i "http://127.0.0"
-```
-
-**Check the stats:**
-```bash
-curl -X GET "http://127.0.0/stats"
-```
